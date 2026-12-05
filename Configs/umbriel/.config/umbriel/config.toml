@@ -293,7 +293,7 @@ default_floating = false
 
 # Main workspace applications (default width 80%)
 [[window_rule]]
-match.app_id = ["google-chrome", "spotify", "discord", "brave", "helium", "zed", "antigravity", "zeron", "T3Code", "emacs", "cachyos-pi", "kdenlive", "waywallen", "steam", "^steam_app_[0-9]+$", "agimnkijcaahngcdmfeangaknmldooml", "cinhimbnkkaeohfgghhklpknlkffjgod", "libreoffice", "gimp", "krita", "inkscape", "sonora", "zen", "spotifast", "com.obsproject.Studio", "EpicGamesLauncher"]
+match.app_id = ["google-chrome", "spotify", "discord", "brave", "helium", "zed", "antigravity", "zeron", "T3Code", "emacs", "cachyos-pi", "kdenlive", "waywallen", "steam", "^steam_app_[0-9]+$", "heroic", "agimnkijcaahngcdmfeangaknmldooml", "cinhimbnkkaeohfgghhklpknlkffjgod", "libreoffice", "gimp", "krita", "inkscape", "sonora", "zen", "spotifast", "com.obsproject.Studio", "EpicGamesLauncher"]
 default_scrolling_extent = 0.8
 
 [[window_rule]]

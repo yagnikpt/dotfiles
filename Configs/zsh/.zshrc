@@ -1,7 +1,3 @@
-# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-# fi
-
 bindkey -e
 setopt globdots
 
@@ -16,7 +12,7 @@ chpwd() {
 }
 
 alias -s json=jless
-alias -s md=glow
+alias -s md=glow -t
 alias -s go='$EDITOR'
 alias -s rs='$EDITOR'
 alias -s txt=bat
@@ -32,26 +28,15 @@ alias -g NUL='>/dev/null 2>&1'
 alias -g J='| jq'
 alias -g C='| wlcopy'
 
-function clear-screen-and-scrollback() {
-  echoti civis >"$TTY"
-  printf '%b' '\e[H\e[2J\e[3J' >"$TTY"
-  echoti cnorm >"$TTY"
-  zle redisplay
-}
-zle -N clear-screen-and-scrollback
-bindkey '^X^L' clear-screen-and-scrollback
-
-# homebrew
-# eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-export HOMEBREW_NO_ENV_HINTS=1
+# Source modular files
+[ -f ~/.zsh.d/aliases.zsh ] && source ~/.zsh.d/aliases.zsh
+[ -f ~/.zsh.d/functions.zsh ] && source ~/.zsh.d/functions.zsh
 
 # export PATH="/usr/bin:$PATH"
 # export PATH="$PATH:$HOME/.local/bin"
 # export PATH="$PATH:$HOME/.cargo/bin"
 # export PATH="$PATH:$HOME/go/bin"
 # export PATH="$PATH:$HOME/.npm-global/bin"
-
-# eval "$(fnm env --use-on-cd --shell zsh)"
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
@@ -71,10 +56,7 @@ zinit cdreplay -q
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""
 
-# oh my posh
-# eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/zen.toml)"
-
-plugins=(git git-commit tldr docker docker-compose)
+plugins=(git git-commit tldr docker docker-compose aws)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -90,68 +72,8 @@ eval "$(zoxide init zsh)"
 # fzf
 eval "$(fzf --zsh)"
 
-# aliases
-alias c="clear"
-alias s="fd -H -g"
-alias rmf="rm -rf"
-alias nv="nvim"
-alias nvsu="sudoedit nvim"
-alias zshconfig="nvim ~/.zshrc"
-alias ls="eza --all --color=always --git --icons=always --no-time"
-alias ff="fastfetch"
-alias fb="flashback"
-alias ds="du -h -s"
-alias niriconfig="nvim ~/.config/niri/config.kdl"
-alias umcfg="nvim ~/.config/umbriel/config.toml"
-alias dysk="dysk -c disk+used+use+free+size"
-alias anime="curd"
-alias open="xdg-open"
-alias dcu="docker compose up -d"
-alias dcd="docker compose down"
-alias cget="curl -sX GET -H 'Content-Type: application/json'"
-alias cgetj="curl -sX GET -H 'Content-Type: application/json' | jq"
-# (Usage: cpost url '{"name": "Alice"}')
-alias cpost="curl -sX POST -H 'Content-Type: application/json' -d"
-# (Usage: cmulti "file=@/path/to/img.png" url)
-alias cmulti="curl -sX POST -F"
-# (Usage: cform "username=johndoe&password=supersecret" url)
-alias cform="curl -sX POST -d"
-alias chead="curl -sI"
-alias cdump="curl -i"
+# AWS Floci Local Simulator
+export AWS_ENDPOINT_URL='http://localhost.floci.io:4566'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# Android Sdk
-export ANDROID_HOME=~/Android/Sdk
-export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
-
-ask-me() {
-  pi -p -nt --no-session \
-     --model antigravity-acp/gemini-4-hydrogen \
-     --thinking low \
-     @~/.personal-context/bio.md \
-     @~/.personal-context/story.md \
-     "$@"
-}
-
-form-ans() {
-  pi -p -nt --no-session \
-     --model antigravity-acp/gemini-4-hydrogen \
-     --thinking low \
-     @~/.personal-context/bio.md \
-     @~/.personal-context/story.md \
-     @~/.personal-context/resume.md \
-     "Answer the following job application question concisely and authentically as Yagnik in simple text format (no markdown, simple list using '-' is allowed): $*"
-}
-
-form-ans-md() {
-  pi -p -nt --no-session \
-     --model antigravity-acp/gemini-4-hydrogen \
-     --thinking low \
-     @~/.personal-context/bio.md \
-     @~/.personal-context/story.md \
-     @~/.personal-context/resume.md \
-     "Answer the following job application question concisely and authentically as Yagnik: $*"
-}
